@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Name Vote | Matteus Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--sky:#e4f1ef;--navy:#13203d;--navy-2:#1b2b50;--glass:rgba(13,22,44,.72);--row:rgba(255,255,255,.07);--row-2:rgba(255,255,255,.12);--line:rgba(255,255,255,.08);--text:#fff;--muted:#9fb0cf;--yellow:#ffc83d;--yellow-d:#c9921a;--blue:#4fb3ff;--green:#3ccf7a;--red:#ff5d6c;--display:'Lilita One','Arial Black',Impact,sans-serif;--body:'Nunito','Segoe UI',system-ui,sans-serif}
+html,body{min-height:100%;font-family:var(--body);font-weight:800;color:var(--text);background:var(--navy)}
+body{min-height:100vh;overflow-x:hidden;background:linear-gradient(180deg,rgba(13,22,44,.08),rgba(13,22,44,.22)),linear-gradient(180deg,#7fd0ff 0%,#4fb3ff 35%,#2f8fd6 58%,#1b2b50 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(172deg,transparent 0 42px,rgba(255,255,255,.25) 43px,transparent 45px 82px);mask-image:linear-gradient(to bottom,transparent 0%,#000 38%,#000 100%)}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit;background:none}button:disabled{cursor:default}
+.shell{position:relative;z-index:1;min-height:100vh;padding:18px;display:flex;flex-direction:column;align-items:center}
+.top{width:min(920px,100%);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top-left{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:18px;background:var(--glass);backdrop-filter:blur(6px)}
+.badge{width:48px;height:48px;border-radius:14px;background:var(--yellow);color:#3a2600;font:28px var(--display);display:grid;place-items:center}
+.brand{display:flex;flex-direction:column;gap:2px}.brand b{font:21px/1 var(--display)}.brand small{font-size:11px;color:var(--muted)}
+.right{display:flex;gap:8px;align-items:center}
+.pill{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:14px;background:var(--glass);backdrop-filter:blur(6px);font:20px var(--display)}
+.pill.btn{font:800 14px var(--body);color:var(--muted);text-decoration:none}.pill.btn:hover{color:#fff}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#8997b2}.connected .status-dot{background:var(--green);box-shadow:0 0 0 3px rgba(60,207,122,.16)}
+main{width:min(660px,100%);display:flex;flex-direction:column;align-items:center;margin:auto;padding:38px 0 30px}
+.mid{text-align:center;display:flex;flex-direction:column;align-items:center}
+h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0 rgba(13,22,44,.45)}
+.career{margin:14px 0 20px;padding:10px 22px 12px;border-radius:18px;background:var(--glass);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;gap:4px}
+.career b{font:25px/1 var(--display)}.career span{font-size:13px;color:var(--muted)}
+.panel{width:100%;display:flex;flex-direction:column;padding:20px;border-radius:22px;background:var(--navy);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.vote-panel{margin-bottom:13px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:14px}.head h2{flex:1;font:400 29px/1.05 var(--display)}
+.head small{font-size:12px;color:var(--muted)}
+.seedrow{display:flex;gap:8px}.seedrow input{flex:1;min-width:0;height:48px;padding:0 14px;border:0;border-radius:12px;background:var(--row-2);color:#fff;font:20px var(--display);outline:none;user-select:text}
+.seedrow input::placeholder{color:var(--muted);font:800 15px var(--body)}.seedrow input:focus{box-shadow:0 0 0 2px var(--blue)}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 34px;border-radius:16px;background:var(--yellow);color:#3a2600;font:34px var(--display);letter-spacing:.5px;box-shadow:0 6px 0 var(--yellow-d);transition:transform .08s,box-shadow .08s,filter .15s}
+.big:hover{filter:brightness(1.05)}.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--yellow-d)}.big:disabled{opacity:.55}
+.submit{margin-top:12px;width:100%;font-size:26px;padding:10px 22px}
+.note{font-size:13px;color:var(--muted);margin-top:10px;text-align:center;min-height:18px}.note.error{color:var(--red)}.note.success{color:var(--green)}
+.current{display:flex;align-items:center;gap:12px;margin-top:13px;padding:11px 13px;border-radius:14px;background:rgba(255,200,61,.12);box-shadow:inset 0 0 0 2px rgba(255,200,61,.5)}
+.current-mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--yellow);color:#3a2600;font:20px var(--display);display:grid;place-items:center}
+.current-info{flex:1;min-width:0}.current-info small{display:block;color:var(--muted);font-size:11px}.current-info b{display:block;font:22px var(--display);overflow-wrap:anywhere}
+.current em{font:13px var(--display);font-style:normal;color:var(--yellow)}
+.list-panel{min-height:170px}.list-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.list-head h2{flex:1;font:400 27px var(--display)}
+.count{min-width:30px;height:28px;padding:0 8px;border-radius:9px;background:var(--row-2);color:var(--yellow);font:18px/28px var(--display);text-align:center}
+.list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;max-height:360px;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.entry{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:var(--row)}
+.entry.mine{background:rgba(255,200,61,.12);box-shadow:inset 0 0 0 2px rgba(255,200,61,.5)}
+.entry-mark{width:38px;height:38px;flex:none;border-radius:12px;background:rgba(79,179,255,.2);color:var(--blue);font:20px var(--display);display:grid;place-items:center}
+.entry-info{flex:1;min-width:0}.entry-info b{display:block;font:21px/1.05 var(--display);overflow-wrap:anywhere}.entry-info small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.you{color:var(--yellow);font-size:11px;margin-left:6px}
+.empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:14px}.empty b{display:block;color:#fff;font:25px var(--display);margin-bottom:4px}
+.foot{width:min(920px,100%);display:flex;justify-content:center;padding:0 0 12px;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.6px}
+.overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(9,15,30,.7);backdrop-filter:blur(6px)}
+.modal{width:min(420px,100%);max-height:92vh;overflow:auto;animation:rise .25s ease-out}
+@keyframes rise{from{transform:translateY(14px);opacity:0}}
+.modal .head{margin-bottom:8px}.modal .head h2{font-size:31px}
+.modal p{font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 14px}
+.modal label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
+.token-input{width:100%;height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--row-2);color:#fff;font:14px ui-monospace,Menlo,Consolas,monospace;outline:none;user-select:text}
+.token-input:focus{box-shadow:0 0 0 2px var(--blue)}
+.modal-actions{display:flex;gap:8px;margin-top:14px}.modal-actions>*{flex:1;font-size:19px;padding:10px 12px}
+.ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;border-radius:14px;background:var(--row-2);color:#fff;font:24px var(--display);box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s,background .15s}
+.ghost:hover{background:rgba(255,255,255,.18)}.ghost:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.hide{display:none!important}.spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(58,38,0,.25);border-top-color:#3a2600;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:560px){.shell{padding:12px}.top-left{gap:8px;padding-right:11px}.badge{width:42px;height:42px}.brand b{font-size:18px}.brand small{font-size:10px}.right{gap:5px}.pill{height:40px;padding:0 10px;font-size:17px}.pill.btn{font-size:11px}main{padding:28px 0 20px}.panel{padding:15px}.head h2{font-size:25px}.seedrow{flex-direction:column}.seedrow .big{height:46px}.submit{margin-top:9px}.list-head h2{font-size:24px}.entry-info b{font-size:19px}.current-info b{font-size:20px}.career{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="top-left">
+      <div class="badge">JR</div>
+      <div class="brand"><b>MATTEUS GAMES</b><small>COMMUNITY</small></div>
+    </div>
+    <div class="right">
+      <div class="pill" id="accountStatus"><i class="status-dot"></i><span id="accountLabel">NOT CONNECTED</span></div>
+      <a class="pill btn" href="https://matteus-aydin.se/jetski-race/">BACK TO GAME ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="mid">
+      <h1>NAME THE GAME</h1>
+      <div class="career"><b>COMMUNITY VOTE</b><span>ONE NAME EACH · CHANGE YOURS ANYTIME</span></div>
+    </div>
+
+    <section class="panel vote-panel">
+      <div class="head"><h2>YOUR SUBMISSION</h2><small id="voteState">CONNECT ACCOUNT</small></div>
+      <form id="voteForm">
+        <div class="seedrow">
+          <input id="nameInput" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Type a game name..." disabled>
+        </div>
+        <button class="big submit" id="submitBtn" type="submit" disabled>SUBMIT NAME</button>
+      </form>
+      <div class="note" id="voteMessage">Connect your Jetski Race account to submit a name.</div>
+      <div class="current hide" id="currentVote">
+        <div class="current-mark">✓</div>
+        <div class="current-info"><small>YOUR CURRENT NAME</small><b id="currentName"></b></div>
+        <em>YOUR VOTE</em>
+      </div>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="list-head"><h2>SUBMISSIONS</h2><span class="count" id="voteCount">0</span></div>
+      <div class="list" id="entries"><div class="empty"><b>LOADING...</b>Getting the submissions.</div></div>
+    </section>
+  </main>
+  <footer class="foot">MATTEUS GAMES</footer>
+</div>
+
+<div class="overlay" id="connectOverlay">
+  <form class="panel modal" id="connectForm">
+    <div class="head"><h2>CONNECT ACCOUNT</h2></div>
+    <p>Enter the data token from your Jetski Race settings. It is your login, so keep it private.</p>
+    <label for="tokenInput">DATA TOKEN</label>
+    <input class="token-input" id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your data token" required>
+    <div class="note" id="connectMessage">Use the token from your existing account.</div>
+    <div class="modal-actions">
+      <button class="ghost" type="button" id="openGame">OPEN GAME</button>
+      <button class="big" id="connectBtn" type="submit">CONNECT</button>
+    </div>
+  </form>
+</div>
+
+<script>
+(() => {
+  const SUPABASE_URL = "https://mrrixocnhsfulglipvek.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_fIFvv3lqR66EOuclo_bscg_Qv8OKNt1";
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+  });
+  const $ = id => document.getElementById(id);
+  const state = { token: "", id: "", username: "", vote: null, busy: false };
+  const setNote = (el, message, kind = "") => { el.textContent = message; el.className = "note" + (kind ? " " + kind : ""); };
+
+  async function verifyToken(token) {
+    let result = await db.rpc("hub_get_player", { t: token });
+    if (result.error && /PGRST202|42883|schema cache|could not find the function/i.test(
+      [result.error.message, result.error.details, result.error.code].join(" ")
+    )) result = await db.rpc("get_player", { t: token });
+    if (result.error) throw result.error;
+    const player = result.data;
+    if (!player || !player.id || !player.username) throw new Error("That token doesn't match a Jetski Race account.");
+    return player;
+  }
+
+  function showConnected(player) {
+    state.id = String(player.id);
+    state.username = player.username;
+    $("accountLabel").textContent = player.username.toUpperCase();
+    $("accountStatus").classList.add("connected");
+    $("connectOverlay").classList.add("hide");
+    $("nameInput").disabled = false;
+    $("submitBtn").disabled = false;
+    $("voteState").textContent = "CONNECTED";
+    renderCurrent();
+  }
+
+  function renderCurrent() {
+    if (state.vote) {
+      $("currentVote").classList.remove("hide");
+      $("currentName").textContent = state.vote.game_name;
+      $("nameInput").value = state.vote.game_name;
+      $("submitBtn").textContent = "UPDATE NAME";
+      setNote($("voteMessage"), "Already submitted. Enter a different name to change it.");
+    } else {
+      $("currentVote").classList.add("hide");
+      $("submitBtn").textContent = "SUBMIT NAME";
+      setNote($("voteMessage"), "You can change your submission whenever you want.");
+    }
+  }
+
+  async function loadVotes() {
+    const { data, error } = await db.from("game_name_votes")
+      .select("player_id, username, game_name, updated_at")
+      .order("updated_at", { ascending: false });
+    if (error) {
+      $("entries").innerHTML = '<div class="empty"><b>COULDN’T LOAD</b>Check that the Supabase setup has been run.</div>';
+      return;
+    }
+    const rows = data || [];
+    $("voteCount").textContent = rows.length;
+    $("entries").replaceChildren();
+    if (!rows.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.innerHTML = "<b>NO NAMES YET</b>Be the first to submit one.";
+      $("entries").append(empty);
+      return;
+    }
+    rows.forEach((row, index) => {
+      const item = document.createElement("article");
+      item.className = "entry" + (state.id && String(row.player_id) === state.id ? " mine" : "");
+      const mark = document.createElement("div");
+      mark.className = "entry-mark";
+      mark.textContent = String(index + 1);
+      const info = document.createElement("div");
+      info.className = "entry-info";
+      const name = document.createElement("b");
+      name.textContent = row.game_name;
+      const author = document.createElement("small");
+      author.textContent = "by " + row.username;
+      if (state.id && String(row.player_id) === state.id) {
+        const you = document.createElement("span");
+        you.className = "you";
+        you.textContent = "YOU";
+        author.append(you);
+      }
+      info.append(name, author);
+      item.append(mark, info);
+      $("entries").append(item);
+    });
+  }
+
+  $("connectForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (state.busy) return;
+    const token = $("tokenInput").value.trim().replace(/\s/g, "");
+    if (!token) return;
+    state.busy = true;
+    $("connectBtn").disabled = true;
+    $("connectBtn").innerHTML = '<span class="spinner"></span>';
+    setNote($("connectMessage"), "CHECKING ACCOUNT...");
+    try {
+      const player = await verifyToken(token);
+      state.token = token;
+      const { data, error } = await db.from("game_name_votes")
+        .select("player_id, username, game_name, updated_at")
+        .eq("player_id", String(player.id)).maybeSingle();
+      if (error) throw error;
+      state.vote = data || null;
+      showConnected(player);
+      $("tokenInput").value = "";
+      await loadVotes();
+    } catch (error) {
+      setNote($("connectMessage"), error.message || "Couldn't connect. Check your token.", "error");
+    } finally {
+      state.busy = false;
+      $("connectBtn").disabled = false;
+      $("connectBtn").textContent = "CONNECT";
+    }
+  });
+
+  $("voteForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!state.token || state.busy) return;
+    const name = $("nameInput").value.trim().replace(/\s+/g, " ");
+    if (!name) return setNote($("voteMessage"), "TYPE A NAME FIRST.", "error");
+    if (name.length > 32) return setNote($("voteMessage"), "MAXIMUM 32 CHARACTERS.", "error");
+    if (state.vote && name.toLowerCase() === state.vote.game_name.toLowerCase()) {
+      return setNote($("voteMessage"), "THAT’S ALREADY YOUR CURRENT NAME.");
+    }
+    state.busy = true;
+    $("submitBtn").disabled = true;
+    $("submitBtn").innerHTML = '<span class="spinner"></span>';
+    setNote($("voteMessage"), "SAVING...");
+    try {
+      const { data, error } = await db.rpc("submit_game_name_vote", {
+        p_token: state.token,
+        p_name: name
+      });
+      if (error) throw error;
+      state.vote = data && data.vote ? data.vote : { player_id: state.id, username: state.username, game_name: name };
+      renderCurrent();
+      setNote($("voteMessage"), "NAME SAVED!", "success");
+      await loadVotes();
+    } catch (error) {
+      setNote($("voteMessage"), error.message || "COULDN’T SAVE YOUR NAME.", "error");
+    } finally {
+      state.busy = false;
+      $("submitBtn").disabled = false;
+      $("submitBtn").textContent = state.vote ? "UPDATE NAME" : "SUBMIT NAME";
+    }
+  });
+
+  $("openGame").addEventListener("click", () => window.open("https://matteus-aydin.se/jetski-race/", "_blank", "noopener"));
+  loadVotes();
+  setInterval(loadVotes, 10000);
+})();
+</script>
+</body>
+</html>
