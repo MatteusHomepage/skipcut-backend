@@ -33,11 +33,8 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
 .vote-panel{margin-bottom:13px}
 .head{display:flex;align-items:center;gap:10px;margin-bottom:14px}.head h2{flex:1;font:400 29px/1.05 var(--display)}
 .head small{font-size:12px;color:var(--muted)}
-.seedrow{display:flex;gap:8px}.seedrow input{flex:1;min-width:0;height:48px;padding:0 14px;border:0;border-radius:12px;background:var(--row-2);color:#fff;font:20px var(--display);outline:none;user-select:text}
-.seedrow input::placeholder{color:var(--muted);font:800 15px var(--body)}.seedrow input:focus{box-shadow:0 0 0 2px var(--blue)}
 .big{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 34px;border-radius:16px;background:var(--yellow);color:#3a2600;font:34px var(--display);letter-spacing:.5px;box-shadow:0 6px 0 var(--yellow-d);transition:transform .08s,box-shadow .08s,filter .15s}
 .big:hover{filter:brightness(1.05)}.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--yellow-d)}.big:disabled{opacity:.55}
-.submit{margin-top:12px;width:100%;font-size:26px;padding:10px 22px}
 .note{font-size:13px;color:var(--muted);margin-top:10px;text-align:center;min-height:18px}.note.error{color:var(--red)}.note.success{color:var(--green)}
 .current{display:flex;align-items:center;gap:12px;margin-top:13px;padding:11px 13px;border-radius:14px;background:rgba(255,200,61,.12);box-shadow:inset 0 0 0 2px rgba(255,200,61,.5)}
 .current-mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--yellow);color:#3a2600;font:20px var(--display);display:grid;place-items:center}
@@ -46,7 +43,9 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
 .list-panel{min-height:170px}.list-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.list-head h2{flex:1;font:400 27px var(--display)}
 .count{min-width:30px;height:28px;padding:0 8px;border-radius:9px;background:var(--row-2);color:var(--yellow);font:18px/28px var(--display);text-align:center}
 .list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;max-height:360px;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
-.entry{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:var(--row)}
+.entry{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--row)}
+.entry-info{flex:1;min-width:0}.entry-info b{display:block;font:21px/1.05 var(--display);overflow-wrap:anywhere}.entry-info small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.vote-choice{flex:none;padding:8px 15px;border-radius:12px;background:var(--row-2);color:#fff;font:18px var(--display);box-shadow:0 4px 0 rgba(0,0,0,.25)}.vote-choice:hover{background:rgba(255,255,255,.18)}.vote-choice:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}.vote-choice:disabled{opacity:.5}.entry.mine .vote-choice{background:var(--yellow);color:#3a2600;box-shadow:0 4px 0 var(--yellow-d)}
 .entry.mine{background:rgba(255,200,61,.12);box-shadow:inset 0 0 0 2px rgba(255,200,61,.5)}
 .entry-mark{width:38px;height:38px;flex:none;border-radius:12px;background:rgba(79,179,255,.2);color:var(--blue);font:20px var(--display);display:grid;place-items:center}
 .entry-info{flex:1;min-width:0}.entry-info b{display:block;font:21px/1.05 var(--display);overflow-wrap:anywhere}.entry-info small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
@@ -65,7 +64,7 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
 .ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;border-radius:14px;background:var(--row-2);color:#fff;font:24px var(--display);box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s,background .15s}
 .ghost:hover{background:rgba(255,255,255,.18)}.ghost:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
 .hide{display:none!important}.spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(58,38,0,.25);border-top-color:#3a2600;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:560px){.shell{padding:12px}.top-left{gap:8px;padding-right:11px}.badge{width:42px;height:42px}.brand b{font-size:18px}.brand small{font-size:10px}.right{gap:5px}.pill{height:40px;padding:0 10px;font-size:17px}.pill.btn{font-size:11px}main{padding:28px 0 20px}.panel{padding:15px}.head h2{font-size:25px}.seedrow{flex-direction:column}.seedrow .big{height:46px}.submit{margin-top:9px}.list-head h2{font-size:24px}.entry-info b{font-size:19px}.current-info b{font-size:20px}.career{margin-bottom:16px}}
+@media(max-width:560px){.shell{padding:12px}.top-left{gap:8px;padding-right:11px}.badge{width:42px;height:42px}.brand b{font-size:18px}.brand small{font-size:10px}.right{gap:5px}.pill{height:40px;padding:0 10px;font-size:17px}.pill.btn{font-size:11px}main{padding:28px 0 20px}.panel{padding:15px}.head h2{font-size:25px}.submit{margin-top:9px}.list-head h2{font-size:24px}.entry-info b{font-size:19px}.current-info b{font-size:20px}.career{margin-bottom:16px}}
 </style>
 </head>
 <body>
@@ -88,24 +87,18 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
     </div>
 
     <section class="panel vote-panel">
-      <div class="head"><h2>YOUR SUBMISSION</h2><small id="voteState">CONNECT ACCOUNT</small></div>
-      <form id="voteForm">
-        <div class="seedrow">
-          <input id="nameInput" maxlength="32" autocomplete="off" spellcheck="false" placeholder="Type a game name..." disabled>
-        </div>
-        <button class="big submit" id="submitBtn" type="submit" disabled>SUBMIT NAME</button>
-      </form>
-      <div class="note" id="voteMessage">Connect your Jetski Race account to submit a name.</div>
+      <div class="head"><h2>CHOOSE A NAME</h2><small id="voteState">CONNECT ACCOUNT</small></div>
+      <div class="note" id="voteMessage">Connect your Jetski Race account, then choose one of the names below.</div>
       <div class="current hide" id="currentVote">
         <div class="current-mark">✓</div>
-        <div class="current-info"><small>YOUR CURRENT NAME</small><b id="currentName"></b></div>
+        <div class="current-info"><small>YOUR CURRENT VOTE</small><b id="currentName"></b></div>
         <em>YOUR VOTE</em>
       </div>
     </section>
 
     <section class="panel list-panel">
-      <div class="list-head"><h2>SUBMISSIONS</h2><span class="count" id="voteCount">0</span></div>
-      <div class="list" id="entries"><div class="empty"><b>LOADING...</b>Getting the submissions.</div></div>
+      <div class="list-head"><h2>GAME NAME OPTIONS</h2><span class="count" id="voteCount">0</span></div>
+      <div class="list" id="entries"><div class="empty"><b>LOADING...</b>Getting the name options.</div></div>
     </section>
   </main>
   <footer class="foot">MATTEUS GAMES</footer>
@@ -133,7 +126,7 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
   const $ = id => document.getElementById(id);
-  const state = { token: "", id: "", username: "", vote: null, busy: false };
+  const state = { token: "", id: "", username: "", vote: null, busy: false, options: [] };
   const setNote = (el, message, kind = "") => { el.textContent = message; el.className = "note" + (kind ? " " + kind : ""); };
 
   async function verifyToken(token) {
@@ -153,66 +146,104 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
     $("accountLabel").textContent = player.username.toUpperCase();
     $("accountStatus").classList.add("connected");
     $("connectOverlay").classList.add("hide");
-    $("nameInput").disabled = false;
-    $("submitBtn").disabled = false;
     $("voteState").textContent = "CONNECTED";
     renderCurrent();
+    renderOptions();
   }
 
   function renderCurrent() {
     if (state.vote) {
       $("currentVote").classList.remove("hide");
       $("currentName").textContent = state.vote.game_name;
-      $("nameInput").value = state.vote.game_name;
-      $("submitBtn").textContent = "UPDATE NAME";
-      setNote($("voteMessage"), "Already submitted. Enter a different name to change it.");
+      setNote($("voteMessage"), "Your vote is saved. Choose another option below if you want to change it.");
     } else {
       $("currentVote").classList.add("hide");
-      $("submitBtn").textContent = "SUBMIT NAME";
-      setNote($("voteMessage"), "You can change your submission whenever you want.");
+      setNote($("voteMessage"), "Choose one of the names below. You can change your vote at any time.");
     }
   }
 
   async function loadVotes() {
-    const { data, error } = await db.from("game_name_votes")
-      .select("player_id, username, game_name, updated_at")
-      .order("updated_at", { ascending: false });
-    if (error) {
-      $("entries").innerHTML = '<div class="empty"><b>COULDN’T LOAD</b>Check that the Supabase setup has been run.</div>';
+    const [optionsResult, votesResult] = await Promise.all([
+      db.from("game_name_options").select("id, game_name, suggested_by").order("game_name", { ascending: true }),
+      db.from("game_name_votes").select("player_id, username, option_id, updated_at")
+    ]);
+    if (optionsResult.error || votesResult.error) {
+      $("entries").innerHTML = '<div class="empty"><b>COULDN’T LOAD</b>Run the updated Supabase setup SQL.</div>';
       return;
     }
-    const rows = data || [];
-    $("voteCount").textContent = rows.length;
-    $("entries").replaceChildren();
-    if (!rows.length) {
+    const votes = votesResult.data || [];
+    const counts = new Map();
+    votes.forEach(vote => counts.set(String(vote.option_id), (counts.get(String(vote.option_id)) || 0) + 1));
+    state.options = (optionsResult.data || []).map(option => ({
+      ...option,
+      count: counts.get(String(option.id)) || 0
+    })).sort((a, b) => b.count - a.count || a.game_name.localeCompare(b.game_name));
+    state.allVotes = votes;
+    state.vote = state.id ? (votes.find(v => String(v.player_id) === state.id) || null) : null;
+    if (state.vote) {
+      const chosen = state.options.find(o => String(o.id) === String(state.vote.option_id));
+      state.vote.game_name = chosen ? chosen.game_name : "Unknown option";
+    }
+    $("voteCount").textContent = state.options.length;
+    renderCurrent();
+    renderOptions();
+  }
+
+  function renderOptions() {
+    const container = $("entries");
+    container.replaceChildren();
+    if (!state.options.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.innerHTML = "<b>NO NAMES YET</b>Be the first to submit one.";
-      $("entries").append(empty);
+      empty.innerHTML = "<b>NO OPTIONS FOUND</b>The existing suggestions will appear here once the database is migrated.";
+      container.append(empty);
       return;
     }
-    rows.forEach((row, index) => {
+    state.options.forEach((option, index) => {
+      const isMine = state.vote && String(state.vote.option_id) === String(option.id);
       const item = document.createElement("article");
-      item.className = "entry" + (state.id && String(row.player_id) === state.id ? " mine" : "");
+      item.className = "entry" + (isMine ? " mine" : "");
       const mark = document.createElement("div");
       mark.className = "entry-mark";
       mark.textContent = String(index + 1);
       const info = document.createElement("div");
       info.className = "entry-info";
       const name = document.createElement("b");
-      name.textContent = row.game_name;
+      name.textContent = option.game_name;
       const author = document.createElement("small");
-      author.textContent = "by " + row.username;
-      if (state.id && String(row.player_id) === state.id) {
-        const you = document.createElement("span");
-        you.className = "you";
-        you.textContent = "YOU";
-        author.append(you);
-      }
+      const submitters = Array.isArray(option.suggested_by) ? option.suggested_by.filter(Boolean) : [];
+      author.textContent = (submitters.length ? "suggested by " + submitters.join(", ") : "community suggestion") + " · " + option.count + (option.count === 1 ? " vote" : " votes");
       info.append(name, author);
-      item.append(mark, info);
-      $("entries").append(item);
+      const choose = document.createElement("button");
+      choose.className = "vote-choice";
+      choose.type = "button";
+      choose.textContent = isMine ? "YOUR VOTE ✓" : (state.vote ? "CHANGE VOTE" : "VOTE");
+      choose.disabled = !state.token || state.busy || isMine;
+      choose.addEventListener("click", () => castVote(option.id));
+      item.append(mark, info, choose);
+      container.append(item);
     });
+  }
+
+  async function castVote(optionId) {
+    if (!state.token || state.busy) return;
+    state.busy = true;
+    renderOptions();
+    setNote($("voteMessage"), "SAVING YOUR VOTE...");
+    try {
+      const { data, error } = await db.rpc("submit_game_name_vote", {
+        p_token: state.token,
+        p_option_id: optionId
+      });
+      if (error) throw error;
+      await loadVotes();
+      setNote($("voteMessage"), "VOTE SAVED!", "success");
+    } catch (error) {
+      setNote($("voteMessage"), error.message || "COULDN’T SAVE YOUR VOTE.", "error");
+    } finally {
+      state.busy = false;
+      renderOptions();
+    }
   }
 
   $("connectForm").addEventListener("submit", async event => {
@@ -227,11 +258,6 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
     try {
       const player = await verifyToken(token);
       state.token = token;
-      const { data, error } = await db.from("game_name_votes")
-        .select("player_id, username, game_name, updated_at")
-        .eq("player_id", String(player.id)).maybeSingle();
-      if (error) throw error;
-      state.vote = data || null;
       showConnected(player);
       $("tokenInput").value = "";
       await loadVotes();
@@ -241,38 +267,7 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
       state.busy = false;
       $("connectBtn").disabled = false;
       $("connectBtn").textContent = "CONNECT";
-    }
-  });
-
-  $("voteForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    if (!state.token || state.busy) return;
-    const name = $("nameInput").value.trim().replace(/\s+/g, " ");
-    if (!name) return setNote($("voteMessage"), "TYPE A NAME FIRST.", "error");
-    if (name.length > 32) return setNote($("voteMessage"), "MAXIMUM 32 CHARACTERS.", "error");
-    if (state.vote && name.toLowerCase() === state.vote.game_name.toLowerCase()) {
-      return setNote($("voteMessage"), "THAT’S ALREADY YOUR CURRENT NAME.");
-    }
-    state.busy = true;
-    $("submitBtn").disabled = true;
-    $("submitBtn").innerHTML = '<span class="spinner"></span>';
-    setNote($("voteMessage"), "SAVING...");
-    try {
-      const { data, error } = await db.rpc("submit_game_name_vote", {
-        p_token: state.token,
-        p_name: name
-      });
-      if (error) throw error;
-      state.vote = data && data.vote ? data.vote : { player_id: state.id, username: state.username, game_name: name };
-      renderCurrent();
-      setNote($("voteMessage"), "NAME SAVED!", "success");
-      await loadVotes();
-    } catch (error) {
-      setNote($("voteMessage"), error.message || "COULDN’T SAVE YOUR NAME.", "error");
-    } finally {
-      state.busy = false;
-      $("submitBtn").disabled = false;
-      $("submitBtn").textContent = state.vote ? "UPDATE NAME" : "SUBMIT NAME";
+      renderOptions();
     }
   });
 
