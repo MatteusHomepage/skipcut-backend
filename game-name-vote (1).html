@@ -11,109 +11,96 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--sky:#e4f1ef;--navy:#13203d;--navy-2:#1b2b50;--glass:rgba(13,22,44,.72);--row:rgba(255,255,255,.07);--row-2:rgba(255,255,255,.12);--line:rgba(255,255,255,.08);--text:#fff;--muted:#9fb0cf;--yellow:#ffc83d;--yellow-d:#c9921a;--blue:#4fb3ff;--green:#3ccf7a;--red:#ff5d6c;--display:'Lilita One','Arial Black',Impact,sans-serif;--body:'Nunito','Segoe UI',system-ui,sans-serif}
-html,body{min-height:100%;font-family:var(--body);font-weight:800;color:var(--text);background:var(--navy)}
-body{min-height:100vh;overflow-x:hidden;background:linear-gradient(180deg,rgba(13,22,44,.08),rgba(13,22,44,.22)),linear-gradient(180deg,#7fd0ff 0%,#4fb3ff 35%,#2f8fd6 58%,#1b2b50 100%);background-attachment:fixed}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(172deg,transparent 0 42px,rgba(255,255,255,.25) 43px,transparent 45px 82px);mask-image:linear-gradient(to bottom,transparent 0%,#000 38%,#000 100%)}
-button,input{font:inherit}button{cursor:pointer;border:0;color:inherit;background:none}button:disabled{cursor:default}
-.shell{position:relative;z-index:1;min-height:100vh;padding:18px;display:flex;flex-direction:column;align-items:center}
-.top{width:min(920px,100%);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.top-left{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:18px;background:var(--glass);backdrop-filter:blur(6px)}
-.badge{width:48px;height:48px;border-radius:14px;background:var(--yellow);color:#3a2600;font:28px var(--display);display:grid;place-items:center}
-.brand{display:flex;flex-direction:column;gap:2px}.brand b{font:21px/1 var(--display)}.brand small{font-size:11px;color:var(--muted)}
-.right{display:flex;gap:8px;align-items:center}
-.pill{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:14px;background:var(--glass);backdrop-filter:blur(6px);font:20px var(--display)}
-.pill.btn{font:800 14px var(--body);color:var(--muted);text-decoration:none}.pill.btn:hover{color:#fff}
-.status-dot{width:9px;height:9px;border-radius:50%;background:#8997b2}.connected .status-dot{background:var(--green);box-shadow:0 0 0 3px rgba(60,207,122,.16)}
-main{width:min(660px,100%);display:flex;flex-direction:column;align-items:center;margin:auto;padding:38px 0 30px}
-.mid{text-align:center;display:flex;flex-direction:column;align-items:center}
-h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0 rgba(13,22,44,.45)}
-.career{margin:14px 0 20px;padding:10px 22px 12px;border-radius:18px;background:var(--glass);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;gap:4px}
-.career b{font:25px/1 var(--display)}.career span{font-size:13px;color:var(--muted)}
-.panel{width:100%;display:flex;flex-direction:column;padding:20px;border-radius:22px;background:var(--navy);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.4)}
-.vote-panel{margin-bottom:13px}
-.head{display:flex;align-items:center;gap:10px;margin-bottom:14px}.head h2{flex:1;font:400 29px/1.05 var(--display)}
-.head small{font-size:12px;color:var(--muted)}
-.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 34px;border-radius:16px;background:var(--yellow);color:#3a2600;font:34px var(--display);letter-spacing:.5px;box-shadow:0 6px 0 var(--yellow-d);transition:transform .08s,box-shadow .08s,filter .15s}
-.big:hover{filter:brightness(1.05)}.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--yellow-d)}.big:disabled{opacity:.55}
-.note{font-size:13px;color:var(--muted);margin-top:10px;text-align:center;min-height:18px}.note.error{color:var(--red)}.note.success{color:var(--green)}
-.current{display:flex;align-items:center;gap:12px;margin-top:13px;padding:11px 13px;border-radius:14px;background:rgba(255,200,61,.12);box-shadow:inset 0 0 0 2px rgba(255,200,61,.5)}
-.current-mark{width:34px;height:34px;flex:none;border-radius:10px;background:var(--yellow);color:#3a2600;font:20px var(--display);display:grid;place-items:center}
-.current-info{flex:1;min-width:0}.current-info small{display:block;color:var(--muted);font-size:11px}.current-info b{display:block;font:22px var(--display);overflow-wrap:anywhere}
-.current em{font:13px var(--display);font-style:normal;color:var(--yellow)}
-.list-panel{min-height:170px}.list-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.list-head h2{flex:1;font:400 27px var(--display)}
-.count{min-width:30px;height:28px;padding:0 8px;border-radius:9px;background:var(--row-2);color:var(--yellow);font:18px/28px var(--display);text-align:center}
-.list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;max-height:360px;padding-right:2px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
-.entry{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--row)}
-.entry-info{flex:1;min-width:0}.entry-info b{display:block;font:21px/1.05 var(--display);overflow-wrap:anywhere}.entry-info small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
-.vote-choice{flex:none;padding:8px 15px;border-radius:12px;background:var(--row-2);color:#fff;font:18px var(--display);box-shadow:0 4px 0 rgba(0,0,0,.25)}.vote-choice:hover{background:rgba(255,255,255,.18)}.vote-choice:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.25)}.vote-choice:disabled{opacity:.5}.entry.mine .vote-choice{background:var(--yellow);color:#3a2600;box-shadow:0 4px 0 var(--yellow-d)}
-.entry.mine{background:rgba(255,200,61,.12);box-shadow:inset 0 0 0 2px rgba(255,200,61,.5)}
-.entry-mark{width:38px;height:38px;flex:none;border-radius:12px;background:rgba(79,179,255,.2);color:var(--blue);font:20px var(--display);display:grid;place-items:center}
-.entry-info{flex:1;min-width:0}.entry-info b{display:block;font:21px/1.05 var(--display);overflow-wrap:anywhere}.entry-info small{display:block;margin-top:4px;color:var(--muted);font-size:12px}
-.you{color:var(--yellow);font-size:11px;margin-left:6px}
-.empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:14px}.empty b{display:block;color:#fff;font:25px var(--display);margin-bottom:4px}
-.foot{width:min(920px,100%);display:flex;justify-content:center;padding:0 0 12px;color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.6px}
-.overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(9,15,30,.7);backdrop-filter:blur(6px)}
-.modal{width:min(420px,100%);max-height:92vh;overflow:auto;animation:rise .25s ease-out}
+html,body{width:100%;height:100%;min-height:100%;font-family:var(--body);font-weight:800;color:var(--text);background:var(--sky);overflow:hidden}
+body{min-height:100vh;background:var(--navy)}
+button,input{font:inherit}button{border:0;color:inherit;background:none;cursor:pointer}button:disabled{cursor:default}
+#gameBackground{position:fixed;inset:-12px;overflow:hidden;z-index:0;pointer-events:none;background-image:url("data:image/webp;base64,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");background-size:cover;background-position:center;background-repeat:no-repeat;filter:blur(2px);transform:scale(1.015)}
+#shade{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(13,22,44,.16),rgba(13,22,44,.08) 30%,rgba(13,22,44,.38) 100%)}
+.shell{position:relative;z-index:2;height:100vh;height:100dvh;min-height:0;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.mtop{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;min-height:76px}
+.account-corner{display:flex;align-items:center;min-width:0;z-index:1}
+.brand{position:absolute;left:50%;top:2px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;margin:0 0 2px;color:#fff;text-decoration:none;text-shadow:0 3px 0 rgba(13,22,44,.45);white-space:nowrap}
+.brand b{font:400 26px/1 var(--display);letter-spacing:.5px}
+.brand span{margin:2px 0 0 70px;font-size:14px;color:#e8eef9}
+.right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill{display:flex;align-items:center;gap:8px;height:40px;max-width:210px;padding:0 14px;border-radius:13px;background:var(--glass);backdrop-filter:blur(6px);font:19px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill.btn{font:800 15px var(--body);color:var(--muted);text-decoration:none}.pill.btn:hover{color:#fff}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 13px;border-radius:11px;background:var(--row-2);color:#fff;font:16px var(--display);letter-spacing:.3px;box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s,background .15s;white-space:nowrap}
+.ghost:hover{background:rgba(255,255,255,.2)}.ghost:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+main{width:100%;flex:1;display:flex;align-items:center;justify-content:center;padding:48px 0 20px;min-height:0}
+.content{width:min(560px,100%);display:flex;flex-direction:column;align-items:center;gap:0;min-height:0}
+.panel{width:100%;max-height:min(78vh,760px);display:flex;flex-direction:column;padding:20px;border-radius:22px;background:var(--navy);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.4);animation:rise .25s ease-out}
 @keyframes rise{from{transform:translateY(14px);opacity:0}}
-.modal .head{margin-bottom:8px}.modal .head h2{font-size:31px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.head h2{flex:1;font:400 32px/1.05 var(--display)}
+.count{min-width:32px;height:30px;padding:0 8px;border-radius:10px;background:var(--row-2);color:var(--yellow);font:20px/30px var(--display);text-align:center}
+.vote-status{font-size:13px;color:var(--muted);margin:-4px 0 12px;min-height:18px}
+.vote-status strong{color:var(--yellow);font-family:var(--display);font-size:17px;font-weight:400}
+.list{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:1px 3px 2px 1px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.option{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:var(--row);transition:background .15s,box-shadow .15s}
+.option.selected{background:rgba(255,200,61,.12);box-shadow:inset 0 0 0 2px rgba(255,200,61,.6)}
+.option-number{width:48px;height:48px;flex:none;border-radius:14px;background:#2f8fd6;display:grid;place-items:center;color:#fff;font:24px var(--display);box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.option.selected .option-number{background:var(--yellow);color:#3a2600;box-shadow:inset 0 -4px 0 var(--yellow-d)}
+.option-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.option-info b{font:400 23px/1.05 var(--display);overflow-wrap:anywhere}
+.option-info small{font-size:13px;color:var(--muted);font-weight:800}
+.vote-btn{flex:none;min-width:98px;padding:10px 15px;border-radius:14px;background:var(--yellow);color:#3a2600;font:22px var(--display);letter-spacing:.3px;box-shadow:0 5px 0 var(--yellow-d);transition:transform .08s,box-shadow .08s,filter .15s}
+.vote-btn:hover{filter:brightness(1.05)}.vote-btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--yellow-d)}
+.vote-btn:disabled{opacity:.55;cursor:default;filter:none}
+.option.selected .vote-btn{background:var(--row-2);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.note{font-size:14px;color:var(--muted);margin-top:12px;text-align:center;min-height:18px}.note.error{color:var(--red)}.note.success{color:var(--green)}
+.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:14px}.empty b{display:block;color:#fff;font:400 26px var(--display);margin-bottom:4px}
+.overlay{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(9,15,30,.7);backdrop-filter:blur(6px)}
+.modal{width:min(390px,100%);max-height:92vh;overflow:auto;padding:18px}
+.modal .head{margin-bottom:8px}.modal .head h2{font-size:27px}
 .modal p{font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 14px}
 .modal label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
-.token-input{width:100%;height:44px;padding:0 14px;border:0;border-radius:12px;background:var(--row-2);color:#fff;font:14px ui-monospace,Menlo,Consolas,monospace;outline:none;user-select:text}
+.token-input{width:100%;height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--row-2);color:#fff;font:14px ui-monospace,Menlo,Consolas,monospace;outline:none;user-select:text}
 .token-input:focus{box-shadow:0 0 0 2px var(--blue)}
-.modal-actions{display:flex;gap:8px;margin-top:14px}.modal-actions>*{flex:1;font-size:19px;padding:10px 12px}
-.ghost{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;border-radius:14px;background:var(--row-2);color:#fff;font:24px var(--display);box-shadow:0 5px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s,background .15s}
-.ghost:hover{background:rgba(255,255,255,.18)}.ghost:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.28)}
+.modal-actions{display:flex;gap:8px;margin-top:14px;align-items:center}.modal-actions>*{flex:1;min-width:0;min-height:40px;font-size:17px;padding:7px 10px;white-space:nowrap}
+.big{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:7px 16px;border-radius:12px;background:var(--yellow);color:#3a2600;font:20px var(--display);letter-spacing:.3px;white-space:nowrap;box-shadow:0 4px 0 var(--yellow-d);transition:transform .08s,box-shadow .08s,filter .15s}
+.big:hover{filter:brightness(1.05)}.big:active{transform:translateY(4px);box-shadow:0 2px 0 var(--yellow-d)}.big:disabled{opacity:.55}
 .hide{display:none!important}.spinner{display:inline-block;width:15px;height:15px;border:2px solid rgba(58,38,0,.25);border-top-color:#3a2600;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:560px){.shell{padding:12px}.top-left{gap:8px;padding-right:11px}.badge{width:42px;height:42px}.brand b{font-size:18px}.brand small{font-size:10px}.right{gap:5px}.pill{height:40px;padding:0 10px;font-size:17px}.pill.btn{font-size:11px}main{padding:28px 0 20px}.panel{padding:15px}.head h2{font-size:25px}.submit{margin-top:9px}.list-head h2{font-size:24px}.entry-info b{font-size:19px}.current-info b{font-size:20px}.career{margin-bottom:16px}}
+@media(max-width:620px){.shell{padding:12px}.mtop{min-height:66px;align-items:center}.brand{top:2px}.brand b{font-size:22px}.brand span{font-size:11px;margin-left:48px}.pill{height:36px;max-width:125px;padding:0 9px;font-size:15px}.ghost{min-height:34px;padding:6px 9px;font-size:13px}.content{gap:0}.panel{padding:15px;max-height:72vh}.head h2{font-size:27px}.option{gap:9px;padding:9px}.option-number{width:42px;height:42px;font-size:21px}.option-info b{font-size:20px}.option-info small{font-size:11px}.vote-btn{min-width:78px;padding:9px 10px;font-size:18px}.modal{padding:16px}.modal-actions>*{font-size:16px}}
+@media(max-width:390px){.brand b{font-size:19px}.brand span{font-size:10px;margin-left:40px}.pill{max-width:105px;font-size:13px}.ghost{font-size:12px;padding:6px 8px}.option-info b{font-size:18px}.vote-btn{min-width:70px;font-size:16px}}
 </style>
 </head>
 <body>
+<div id="gameBackground" aria-hidden="true"></div>
+<div id="shade"></div>
 <div class="shell">
-  <header class="top">
-    <div class="top-left">
-      <div class="badge">JR</div>
-      <div class="brand"><b>MATTEUS GAMES</b><small>COMMUNITY</small></div>
+  <header class="mtop">
+    <div class="account-corner">
+      <div class="pill" id="accountLabel">NOT CONNECTED</div>
     </div>
+    <a class="brand" href="https://matteus-aydin.se"><b>Matteus Games</b><span>by Matteus Aydin</span></a>
     <div class="right">
-      <div class="pill" id="accountStatus"><i class="status-dot"></i><span id="accountLabel">NOT CONNECTED</span></div>
-      <a class="pill btn" href="https://matteus-aydin.se/jetski-race/">BACK TO GAME ↗</a>
+      <button class="ghost" id="changeToken" type="button">CHANGE TOKEN</button>
     </div>
   </header>
 
   <main>
-    <div class="mid">
-      <h1>NAME THE GAME</h1>
-      <div class="career"><b>COMMUNITY VOTE</b><span>ONE NAME EACH · CHANGE YOURS ANYTIME</span></div>
+    <div class="content">
+      <section class="panel">
+        <div class="head"><h2>GAME NAME VOTE</h2><span class="count" id="voteCount">0</span></div>
+        <div class="vote-status" id="voteStatus">Choose one name below.</div>
+        <div class="list" id="entries"><div class="empty"><b>LOADING...</b>Getting the name options.</div></div>
+        <div class="note" id="voteMessage"></div>
+      </section>
     </div>
-
-    <section class="panel vote-panel">
-      <div class="head"><h2>CHOOSE A NAME</h2><small id="voteState">CONNECT ACCOUNT</small></div>
-      <div class="note" id="voteMessage">Connect your Jetski Race account, then choose one of the names below.</div>
-      <div class="current hide" id="currentVote">
-        <div class="current-mark">✓</div>
-        <div class="current-info"><small>YOUR CURRENT VOTE</small><b id="currentName"></b></div>
-        <em>YOUR VOTE</em>
-      </div>
-    </section>
-
-    <section class="panel list-panel">
-      <div class="list-head"><h2>GAME NAME OPTIONS</h2><span class="count" id="voteCount">0</span></div>
-      <div class="list" id="entries"><div class="empty"><b>LOADING...</b>Getting the name options.</div></div>
-    </section>
   </main>
-  <footer class="foot">MATTEUS GAMES</footer>
 </div>
 
-<div class="overlay" id="connectOverlay">
+<div class="overlay hide" id="connectOverlay">
   <form class="panel modal" id="connectForm">
-    <div class="head"><h2>CONNECT ACCOUNT</h2></div>
-    <p>Enter the data token from your Jetski Race settings. It is your login, so keep it private.</p>
+    <div class="head"><h2>CHANGE DATA TOKEN</h2></div>
+    <p>Use the data token from your Jetski Race account settings. Your token is your login, so keep it private.</p>
     <label for="tokenInput">DATA TOKEN</label>
     <input class="token-input" id="tokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your data token" required>
-    <div class="note" id="connectMessage">Use the token from your existing account.</div>
+    <div class="note" id="connectMessage">Your existing Jetski Race token is used automatically.</div>
     <div class="modal-actions">
-      <button class="ghost" type="button" id="openGame">OPEN GAME</button>
-      <button class="big" id="connectBtn" type="submit">CONNECT</button>
+      <button class="ghost" type="button" id="modalBackBtn">TO GAME</button>
+      <button class="big" id="connectBtn" type="submit">SAVE TOKEN</button>
     </div>
   </form>
 </div>
@@ -126,8 +113,16 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
   const $ = id => document.getElementById(id);
-  const state = { token: "", id: "", username: "", vote: null, busy: false, options: [] };
+  const state = { token: "", id: "", username: "", vote: null, busy: false, options: [], allVotes: [] };
   const setNote = (el, message, kind = "") => { el.textContent = message; el.className = "note" + (kind ? " " + kind : ""); };
+
+  function storedToken() {
+    try { return localStorage.getItem("sg_token") || ""; } catch { return ""; }
+  }
+  function saveToken(token) {
+    try { localStorage.setItem("sg_token", token); } catch {}
+    try { localStorage.setItem("game_name_vote_token", token); } catch {}
+  }
 
   async function verifyToken(token) {
     let result = await db.rpc("hub_get_player", { t: token });
@@ -144,22 +139,18 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
     state.id = String(player.id);
     state.username = player.username;
     $("accountLabel").textContent = player.username.toUpperCase();
-    $("accountStatus").classList.add("connected");
     $("connectOverlay").classList.add("hide");
-    $("voteState").textContent = "CONNECTED";
-    renderCurrent();
+    renderStatus();
     renderOptions();
   }
 
-  function renderCurrent() {
-    if (state.vote) {
-      $("currentVote").classList.remove("hide");
-      $("currentName").textContent = state.vote.game_name;
-      setNote($("voteMessage"), "Your vote is saved. Choose another option below if you want to change it.");
-    } else {
-      $("currentVote").classList.add("hide");
-      setNote($("voteMessage"), "Choose one of the names below. You can change your vote at any time.");
+  function renderStatus() {
+    if (!state.vote) {
+      $("voteStatus").textContent = "You haven't voted yet.";
+      return;
     }
+    $("voteStatus").innerHTML = 'YOUR VOTE: <strong></strong>';
+    $("voteStatus").querySelector("strong").textContent = state.vote.game_name || "Selected";
   }
 
   async function loadVotes() {
@@ -168,7 +159,7 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
       db.from("game_name_votes").select("player_id, username, option_id, updated_at")
     ]);
     if (optionsResult.error || votesResult.error) {
-      $("entries").innerHTML = '<div class="empty"><b>COULDN’T LOAD</b>Run the updated Supabase setup SQL.</div>';
+      $("entries").innerHTML = '<div class="empty"><b>COULDN’T LOAD</b>Check the Supabase voting setup.</div>';
       return;
     }
     const votes = votesResult.data || [];
@@ -185,7 +176,7 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
       state.vote.game_name = chosen ? chosen.game_name : "Unknown option";
     }
     $("voteCount").textContent = state.options.length;
-    renderCurrent();
+    renderStatus();
     renderOptions();
   }
 
@@ -195,30 +186,30 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
     if (!state.options.length) {
       const empty = document.createElement("div");
       empty.className = "empty";
-      empty.innerHTML = "<b>NO OPTIONS FOUND</b>The existing suggestions will appear here once the database is migrated.";
+      empty.innerHTML = "<b>NO OPTIONS FOUND</b>The available names will appear here.";
       container.append(empty);
       return;
     }
     state.options.forEach((option, index) => {
       const isMine = state.vote && String(state.vote.option_id) === String(option.id);
       const item = document.createElement("article");
-      item.className = "entry" + (isMine ? " mine" : "");
+      item.className = "option" + (isMine ? " selected" : "");
       const mark = document.createElement("div");
-      mark.className = "entry-mark";
+      mark.className = "option-number";
       mark.textContent = String(index + 1);
       const info = document.createElement("div");
-      info.className = "entry-info";
+      info.className = "option-info";
       const name = document.createElement("b");
       name.textContent = option.game_name;
-      const author = document.createElement("small");
+      const meta = document.createElement("small");
       const submitters = Array.isArray(option.suggested_by) ? option.suggested_by.filter(Boolean) : [];
-      author.textContent = (submitters.length ? "suggested by " + submitters.join(", ") : "community suggestion") + " · " + option.count + (option.count === 1 ? " vote" : " votes");
-      info.append(name, author);
+      meta.textContent = (submitters.length ? "Suggested by " + submitters.join(", ") : "Community suggestion") + "  ·  " + option.count + (option.count === 1 ? " vote" : " votes");
+      info.append(name, meta);
       const choose = document.createElement("button");
-      choose.className = "vote-choice";
+      choose.className = "vote-btn";
       choose.type = "button";
-      choose.textContent = isMine ? "YOUR VOTE ✓" : (state.vote ? "CHANGE VOTE" : "VOTE");
-      choose.disabled = !state.token || state.busy || isMine;
+      choose.textContent = isMine ? "SELECTED" : (state.vote ? "CHANGE" : "VOTE");
+      choose.disabled = !state.token || state.busy || !!isMine;
       choose.addEventListener("click", () => castVote(option.id));
       item.append(mark, info, choose);
       container.append(item);
@@ -229,15 +220,15 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
     if (!state.token || state.busy) return;
     state.busy = true;
     renderOptions();
-    setNote($("voteMessage"), "SAVING YOUR VOTE...");
+    setNote($("voteMessage"), "SAVING VOTE...");
     try {
-      const { data, error } = await db.rpc("submit_game_name_vote", {
+      const { error } = await db.rpc("submit_game_name_vote", {
         p_token: state.token,
         p_option_id: optionId
       });
       if (error) throw error;
       await loadVotes();
-      setNote($("voteMessage"), "VOTE SAVED!", "success");
+      setNote($("voteMessage"), "VOTE SAVED.", "success");
     } catch (error) {
       setNote($("voteMessage"), error.message || "COULDN’T SAVE YOUR VOTE.", "error");
     } finally {
@@ -245,6 +236,27 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
       renderOptions();
     }
   }
+
+  let tokenModalMode = "initial";
+  function openTokenModal(mode = "initial") {
+    tokenModalMode = mode;
+    $("modalBackBtn").textContent = mode === "initial" ? "TO GAME" : "CANCEL";
+    $("connectOverlay").classList.remove("hide");
+    $("tokenInput").value = "";
+    setNote($("connectMessage"), mode === "initial"
+      ? "Enter your Jetski Race data token to vote."
+      : "Enter the new account token you want to use.");
+    $("tokenInput").focus();
+  }
+
+  $("changeToken").addEventListener("click", () => openTokenModal("change"));
+  $("modalBackBtn").addEventListener("click", () => {
+    if (tokenModalMode === "initial") {
+      window.location.href = "https://matteus-aydin.se/jetski-race/";
+    } else {
+      $("connectOverlay").classList.add("hide");
+    }
+  });
 
   $("connectForm").addEventListener("submit", async event => {
     event.preventDefault();
@@ -258,6 +270,7 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
     try {
       const player = await verifyToken(token);
       state.token = token;
+      saveToken(token);
       showConnected(player);
       $("tokenInput").value = "";
       await loadVotes();
@@ -266,14 +279,33 @@ h1{font:clamp(48px,8.5vw,82px)/.95 var(--display);color:#fff;text-shadow:0 6px 0
     } finally {
       state.busy = false;
       $("connectBtn").disabled = false;
-      $("connectBtn").textContent = "CONNECT";
+      $("connectBtn").textContent = "SAVE TOKEN";
       renderOptions();
     }
   });
 
-  $("openGame").addEventListener("click", () => window.open("https://matteus-aydin.se/jetski-race/", "_blank", "noopener"));
+  async function connectSavedToken() {
+    const token = storedToken();
+    if (!token) {
+      $("accountLabel").textContent = "NOT CONNECTED";
+      openTokenModal();
+      return;
+    }
+    try {
+      const player = await verifyToken(token);
+      state.token = token;
+      showConnected(player);
+      await loadVotes();
+    } catch (error) {
+      $("accountLabel").textContent = "NOT CONNECTED";
+      openTokenModal("initial");
+      setNote($("connectMessage"), "Saved token couldn't be verified. Enter your current Jetski Race token.");
+    }
+  }
+
   loadVotes();
-  setInterval(loadVotes, 10000);
+  connectSavedToken();
+  setInterval(() => { if (!state.busy) loadVotes(); }, 10000);
 })();
 </script>
 </body>
